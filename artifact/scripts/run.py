@@ -80,8 +80,8 @@ class Memory(object):
 
 
 def peak_gb(point, step):
-    """Peak memory with some margin (measured: 29 GB for place and route at W = 64)."""
-    large, medium, small = ((36, 24, 12) if step == "pnr" else (24, 16, 8))
+    """Peak memory with some margin (measured for place and route: up to 35, 19, and 14 GB)."""
+    large, medium, small = ((38, 24, 16) if step == "pnr" else (24, 16, 8))
     return large if point["w"] >= 64 else medium if point["w"] == 32 else small
 
 

@@ -2,7 +2,7 @@
 
 Latency over throughput of HP-FFT, Spiral, and the streaming and banked FFTs for N = 256 and 1,024 and W = 2, 4, 8, 16, 32, and 64.
 
-**Points:** 48. **Tool time:** about 60 hours, 7 hours with 16 jobs.
+**Points:** 48. **Tool time:** about 77 hours, 7 hours with 16 jobs.
 
 | Curve | Points | Source |
 | --- | --- | --- |
@@ -106,4 +106,4 @@ Statements in the text (Section 5.1):
 | Streaming latency cycles below Spiral              |       7.6-39.8% |       7.6-39.8% |
 | Streaming latency in time vs. Spiral               | -32.0 to +23.4% | -32.0 to +23.4% |
 
-**The point N = 256, W = 64 of the streaming FFT.** With the default flushing pipelines, this design does not route: Vivado ends with nets in conflict, and its clock is meaningless. The figure uses the same design with free-running pipelines (`STYLE=frp`), the point `fft-stream-n256-w64-frp`. To see the conflicts, run `python3 artifact/scripts/run.py fft-stream-n256-w64`.
+**The point N = 256, W = 64 of the streaming FFT.** The figure uses this design with free-running pipelines (`STYLE=frp`), the point `fft-stream-n256-w64-frp`, while all other points use the default flushing pipelines. With the default, the design is at the limit of what Vivado can route. In the run for the paper, 240,651 nets were left in conflict, so there was no valid clock. In our [rerun](../verification), it routed without conflicts at 241.0 MHz, which is 15.42 GSa/s and 0.593 us instead of the 18.28 GSa/s and 0.529 us in the figure. The two runs have the same RTL up to the names of modules and registers, and Vivado warned about high congestion in both. To try it, run `python3 artifact/scripts/run.py fft-stream-n256-w64`.

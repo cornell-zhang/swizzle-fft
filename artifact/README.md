@@ -10,14 +10,14 @@ Each table and figure has its own subfolder with a README, a script `run.sh` tha
 | Theorem 1 | Minimum-cost bank map | Python | seconds | [`theorem1`](theorem1) |
 | Listing 1 | Stage buffer and its caller | C++ compiler, optionally Vitis | seconds | [`listing1`](listing1) |
 | Figure 2 | Pipeline structure, transposition | C++ compiler | seconds | [`figure2`](figure2) |
-| Table 1 | FFT and FHT at W = 32 | Vitis | 12 h | [`table1`](table1) |
-| Figure 3 | FFT, all sizes and widths | Vitis | 60 h | [`figure3`](figure3) |
+| Table 1 | FFT and FHT at W = 32 | Vitis | 15 h | [`table1`](table1) |
+| Figure 3 | FFT, all sizes and widths | Vitis | 77 h | [`figure3`](figure3) |
 | Table 2 | NTT vs. StreamNTT | Vitis, TAPA | 4 h | [`table2`](table2) |
-| Table 3 | Radix-4/8 FFT vs. Spiral | Vitis | 13 h | [`table3`](table3) |
-| Table 4 | Ablation at W = 64 | Vitis | 32 h | [`table4`](table4) |
-| Figure 4 | FHT vs. FlexLLM | Vitis | 11 h | [`figure4`](figure4) |
+| Table 3 | Radix-4/8 FFT vs. Spiral | Vitis | 14 h | [`table3`](table3) |
+| Table 4 | Ablation at W = 64 | Vitis | 34 h | [`table4`](table4) |
+| Figure 4 | FHT vs. FlexLLM | Vitis | 14 h | [`figure4`](figure4) |
 
-Tool time is the sum over all design points when they run one after another. The points are independent, so with `-j` they run in parallel. All 93 points together take about 105 hours of tool time, or one night with 24 jobs. Points that several items share run once.
+Tool time is the sum over all design points when they run one after another. The points are independent, so with `-j` they run in parallel. All 93 points together take about 130 hours of tool time, or one night with 24 jobs. Points that several items share run once.
 
 There are three ways to check a result, from quick to complete:
 1. **From the paper data (seconds, no Vitis):** `python3 table1/report.py --data paper` recomputes the table and the numbers quoted in the text from the raw measurements in `paper.csv`.
@@ -72,7 +72,7 @@ StreamNTT (the four baseline rows of Table 2) also needs the [TAPA](https://gith
 
 ### Machine
 
-Place and route at W = 64 peaks at about 30 GB of memory per design, at W = 32 at about 19 GB, and below that at about 10 GB. The driver starts a design only when its estimated peak fits into the free memory. Each finished design leaves up to 1.2 GB of files. Reserve about 40 GB for all points.
+Place and route needs up to 35 GB of memory per design at W = 64, 19 GB at W = 32, and 14 GB below that. The driver starts a design only when its estimated peak fits into the free memory. Each finished design leaves up to 1.2 GB of files. Reserve about 40 GB for all points.
 
 
 ## Kick-the-Tires (Est. Time: 15 mins)
@@ -147,12 +147,13 @@ Results go to `artifact/work/<point>/`, or to `$ARTIFACT_WORK/<point>/` if this 
 
 ### Expected Variation
 
-Your results do not have to be bit-identical to the paper. We [reran the flow](verification) with the code of this repository. This is what to expect with the same tool versions:
+Your results do not have to be bit-identical to the paper. We [reran all points](verification) with the code of this repository. This is what to expect with the same tool versions:
 
 * **Function, latency, interval, and DSP** should match the paper exactly.
-* **BRAM** should match exactly. One baseline point in our rerun, `hpfft-n1024-w16`, used 408 instead of 404 blocks.
+* **BRAM** should match exactly. Two HP-FFT baselines in our rerun differed slightly: `hpfft-n1024-w8` used 275 instead of 277 blocks and `hpfft-n1024-w16` used 408 instead of 404.
 * **LUT and FF** were within 0.2% of the paper in our rerun. The reports accept 1%.
-* **The clock** varies the most. In our rerun it was between 7.9% lower and 12.6% higher, with a median difference of 0.8%. The reports accept 15%. Vitis HLS can number the generated modules and signals differently from run to run, and this can lead to a different placement of the same circuit. Throughput and latency in time change with the clock.
+* **The clock** varies the most. In our rerun it was between 7.9% lower and 12.6% higher, with a median difference of 0.3%. The reports accept 15%. Vitis HLS can number the generated modules and signals differently from run to run, and this can lead to a different placement of the same circuit. Throughput and latency in time change with the clock.
+* **The order of two designs** can change when their clocks are close. Streaming and banked designs of the same size have the same interval, so the one with the higher clock has the higher throughput, and in our rerun this was the other one in 9 of 19 cases. The [verification page](verification) lists them. The advantage over HP-FFT, FlexLLM, and StreamNTT never changed sides.
 
 Every report ends with a table of the differences to the paper.
 

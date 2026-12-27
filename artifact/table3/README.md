@@ -2,7 +2,7 @@
 
 Compares radix-4 and radix-8 streaming FFTs at N = 1,024 with Spiral cores of the same radix. Radix 8 uses the stages (8, 8, 8, 2).
 
-**Points:** 12. **Tool time:** about 13 hours, 2.5 hours with 12 jobs.
+**Points:** 12. **Tool time:** about 14 hours, 3 hours with 12 jobs.
 
 | Side | Points | Source |
 | --- | --- | --- |

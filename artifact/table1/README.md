@@ -2,7 +2,7 @@
 
 Compares the routed designs at 32 lanes: the 1,024-point FFT with HP-FFT and Spiral, and the 8,192-point FHT with FlexLLM.
 
-**Points:** 8, all shared with Figures 3 and 4. **Tool time:** about 12 hours, 3.5 hours with 8 jobs.
+**Points:** 8, all shared with Figures 3 and 4. **Tool time:** about 15 hours, 3.5 hours with 8 jobs.
 
 | Row | Point | Source |
 | --- | --- | --- |

@@ -37,8 +37,8 @@ for _n in (256, 1024):
         add("spiral-n%d-w%d" % (_n, _w), "spiral", _n, _w, radix=2)
         add("fft-stream-n%d-w%d" % (_n, _w), "swizzle", _n, _w, kernel="fft_stream", natural=1)
         add("fft-banked-n%d-w%d" % (_n, _w), "swizzle", _n, _w, kernel="fft_banked")
-# The default pipeline style of this point does not route without conflicts, so
-# Fig. 3 uses free-running pipelines for it (figure3/README.md).
+# With the default pipeline style, this point is at the limit of what Vivado can
+# route, so Fig. 3 uses free-running pipelines for it (figure3/README.md).
 add("fft-stream-n256-w64-frp", "swizzle", 256, 64, kernel="fft_stream", natural=1, style="frp")
 
 # FHT (Table 1, Fig. 4): additions in DSPs, as in FlexLLM, and outputs scaled by

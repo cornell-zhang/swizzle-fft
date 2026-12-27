@@ -2,7 +2,7 @@
 
 Changes one mechanism of the banked FFT at a time, at N = 1,024 and W = 64.
 
-**Points:** 5, two of them shared with Figure 3. **Tool time:** about 32 hours, 9 hours with 5 jobs. Every design needs about 30 GB of memory.
+**Points:** 5, two of them shared with Figure 3. **Tool time:** about 34 hours, 9 hours with 5 jobs. Every design needs about 30 GB of memory, and the cyclic one 35 GB.
 
 | Row | Point | Stage buffer |
 | --- | --- | --- |

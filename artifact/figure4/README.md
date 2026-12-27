@@ -2,7 +2,7 @@
 
 Latency over throughput of FlexLLM's FHT kernel, our iterative kernel, and our two pipelines for N = 8,192 and W = 8, 16, and 32.
 
-**Points:** 18: 12 in the figure and 6 without normalization, for a statement in the text. **Tool time:** about 11 hours, 1.5 hours with 12 jobs.
+**Points:** 18: 12 in the figure and 6 without normalization, for a statement in the text. **Tool time:** about 14 hours, 1.5 hours with 12 jobs.
 
 | Curve | Points | Source |
 | --- | --- | --- |
