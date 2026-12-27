@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 """Collects the results of one or more work directories in one CSV file.
 
 usage: collect.py <out.csv> [<work directory>...]     (default artifact/work)

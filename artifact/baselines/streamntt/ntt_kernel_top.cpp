@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Kernel-level wrapper (NOT part of StreamNTT). One NTT instance, stream ports only.
 // It includes the authors generated ntt.cpp unchanged and re-exposes ntt_core

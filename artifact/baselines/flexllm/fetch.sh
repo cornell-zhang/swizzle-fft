@@ -1,6 +1,6 @@
 #!/bin/sh
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 #
 # Fetch FlexLLM's FHT module at a pinned commit into upstream/ (not tracked:
 # the FlexLLM repository carries no license file, so its source is not copied

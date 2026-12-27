@@ -1,6 +1,6 @@
 #!/bin/sh
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 #
 # usage: fetch.sh <N> <W> [<radix>]     one core
 #        fetch.sh all                   the 18 cores of the paper

@@ -1,5 +1,5 @@
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 """Latency and interval of a kernel from a waveform (VCD) of its stream ports.
 
 Cycles are rising edges of ap_clk. A handshake counts in the cycle whose edge

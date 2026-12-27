@@ -1,9 +1,13 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 #include "ntt.h"
 #include "swizzle/pipeline_stream.h"
 #include "swizzle/reorder.h"
+
+#if SWZ_RADIX != 2
+#error "ntt_stream supports radix 2 only (docs/radix.md)"
+#endif
 
 void ntt_stream(ntt_stream_t& in, ntt_stream_t& out) {
 #pragma HLS dataflow

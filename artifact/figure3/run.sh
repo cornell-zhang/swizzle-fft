@@ -1,6 +1,6 @@
 #!/bin/sh
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 #
 # usage: run.sh [-j JOBS] [--steps rtl,pnr]
 # Runs all design points of this item with Vitis (finished steps are skipped),

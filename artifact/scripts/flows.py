@@ -1,5 +1,5 @@
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 """The two steps of every design point.
 
   rtl   generate the RTL, check its function in RTL simulation, and measure its

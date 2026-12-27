@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Minimal stand-in for Vitis HLS's hls::vector, for functional checks with a
 // plain C++ compiler. Not used by Vitis HLS, which ships the real header.

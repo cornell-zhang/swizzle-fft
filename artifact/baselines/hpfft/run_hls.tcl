@@ -1,5 +1,5 @@
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 #
 # Vitis HLS flow of the HP-FFT baseline, run in a directory with FFT.cpp, FFT.h,
 # and testbench.cpp. Same settings as HP-FFT's common.tcl (including

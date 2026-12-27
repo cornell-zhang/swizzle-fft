@@ -1,13 +1,13 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Build-time configuration of the kernels.
 //   SWZ_LOG2N   log2 of the transform size N
 //   SWZ_LOG2W   log2 of the number of lanes W (values per beat), 1 <= SWZ_LOG2W < SWZ_LOG2N
 //   SWZ_BATCH   transforms processed back to back by one call
-//   SWZ_RADIX   radix of the pipelines: 2 (default), 4, or 8. The last stage
-//               takes the remaining factor when the radix does not divide N
-//               evenly.
+//   SWZ_RADIX   radix of fft_banked, fft_stream, and fht_banked: 2 (default),
+//               4, or 8. The last stage takes the remaining factor when log2 N
+//               is not a multiple of log2 of the radix. See docs/radix.md.
 #ifndef SWZ_KERNELS_CONFIG_H_
 #define SWZ_KERNELS_CONFIG_H_
 

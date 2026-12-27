@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // fft_banked (kernels/fft_banked.cpp) with the stage buffer of the ablation
 // study that -DSWZ_ABLATION=nooverlap|runtimewrite|cyclic selects (ablation.h).

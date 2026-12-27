@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Streaming pipeline with radix-2^K stages (transpositions and in-place sites).
 //

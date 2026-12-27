@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // One 16-point, four-lane sum/difference stage on a StageBuffer. The butterfly
 // partners are 2^S elements apart. Changing S changes the bank map, the row

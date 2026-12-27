@@ -1,18 +1,18 @@
-<!--- Copyright SwizzleFFT authors. All Rights Reserved. -->
-<!--- SPDX-License-Identifier: Apache-2.0  -->
+<!--- Copyright SwizzleFFT authors. -->
+<!--- SPDX-License-Identifier: MIT  -->
 
 SwizzleFFT: Reusable HLS Memory Partitioning for Butterfly Transforms
 ==============================================================================
 
-[**Documentation**](docs/README.md) | [**Getting Started**](docs/getting_started.md) | [**Examples**](examples) | [**Paper Artifact**](artifact/README.md)
+[**Documentation**](docs/README.md) | [**Getting Started**](docs/getting_started.md) | [**API Reference**](docs/api.md) | [**Examples**](examples) | [**Paper Artifact**](artifact/README.md)
 
-![GitHub](https://img.shields.io/github/license/cornell-zhang/swizzle-fft)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Test](https://github.com/cornell-zhang/swizzle-fft/actions/workflows/test.yml/badge.svg)
 
 SwizzleFFT is a header-only HLS C++ library of memory-partitioned buffers and pipelines for butterfly transforms. A stage of a parallel FFT writes consecutive samples and reads samples that are one stride apart. No cyclic or block partition serves both without conflicts. SwizzleFFT stores the data in **XOR-swizzled linear layouts** that do, and turns the layout into banks, lane swaps, and addresses that Vitis HLS schedules at II = 1. It offers several key features:
 * **Conflict-Free by Construction**: Layouts are bank maps over F<sub>2</sub>. Every buffer checks its write and read patterns with a rank test at compile time, so a conflicting configuration does not compile.
 * **Reusable Building Blocks**: Stage buffers, streaming transpositions, and bit-reversal reorders are templates over the element type, the number of lanes, and the stride. They work in your own loops as well as in the complete pipelines.
-* **One Pipeline, Several Transforms**: Butterfly policies plug FFT (complex FP32), fast Hadamard transform (FP32), and negacyclic NTT (any suitable prime below 2<sup>32</sup>) into the same banked and streaming pipelines, in radix 2, 4, and 8 for the FFT.
+* **One Pipeline, Several Transforms**: Butterfly policies plug FFT (complex FP32), fast Hadamard transform (FP32), and negacyclic NTT (primes *k* 2<sup>*m*</sup> + 1 below 2<sup>32</sup> with *k* < 2<sup>*m*</sup>) into the same banked and streaming pipelines, in radix 2, 4, and 8 for the FFT.
 * **Full Throughput**: The pipelines accept *W* samples in every cycle, for transforms of *N* points one result every *N/W* cycles without gaps between transforms.
 
 
@@ -51,6 +51,8 @@ The kernels in [`kernels/`](kernels) wrap all pipelines behind stream interfaces
 KERNEL=fft_stream LOG2N=10 LOG2W=4 NATURAL=1 COSIM=1 vitis_hls -f scripts/run_hls.tcl
 ```
 
+To change the radix, set `RADIX=4` or `RADIX=8` for a kernel, or pass a plan to the pipeline in C++: `swizzle::Radix<4>`, or one radix per stage as in `swizzle::Stages<8, 8, 4, 4>`. The [radix guide](docs/radix.md) shows both and lists what each transform supports.
+
 Please see the [documentation](docs/README.md) for the interfaces, all options, and how to use the buffers in your own design. If you encounter any problems, please feel free to open an [issue](https://github.com/cornell-zhang/swizzle-fft/issues).
 
 ### Repository Layout
@@ -59,7 +61,7 @@ Please see the [documentation](docs/README.md) for the interfaces, all options, 
 | --- | --- |
 | [`include/swizzle/`](include/swizzle) | The library |
 | [`kernels/`](kernels) | Top-level FFT, FHT, and NTT kernels |
-| [`examples/`](examples) | A stage buffer in a custom loop, a complete FFT |
+| [`examples/`](examples) | A stage buffer in a custom loop, a complete FFT, one FFT with several radix plans |
 | [`tests/`](tests) | Functional checks against reference models |
 | [`scripts/run_hls.tcl`](scripts/run_hls.tcl) | Vitis HLS flow for the kernels |
 | [`docs/`](docs) | Documentation |

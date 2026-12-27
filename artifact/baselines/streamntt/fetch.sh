@@ -1,6 +1,6 @@
 #!/bin/sh
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 #
 # Fetches StreamNTT (https://github.com/applesforme/StreamNTT) at the commit of
 # the paper into upstream/. The repository carries no license file, so its

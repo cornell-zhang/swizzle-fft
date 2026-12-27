@@ -1,5 +1,5 @@
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 #
 # Functional checks of all kernels with a plain C++14 compiler. No Vitis is
 # needed: sim/ holds stand-ins for hls_stream.h and ap_int.h.
@@ -13,7 +13,7 @@
 CXX ?= c++
 CXXFLAGS = -std=c++14 -O1 -Wall -Wextra -Wno-unknown-pragmas -Isim -I../include -I../kernels
 
-GROUPS = layout fft-banked fft-stream fft-radix fht ntt
+GROUPS = layout plans fft-banked fft-stream fft-radix fht ntt
 
 # Sizes are <log2 N>,<log2 W>.
 FFT_BANKED  = 2,1 3,2 4,1 4,2 4,3 6,1 6,3 6,4 6,5 8,1 8,2 8,3 8,4 8,5 8,6 8,7 10,4 10,5 10,6 12,4
@@ -89,6 +89,20 @@ layout: | build
 	  echo "FAIL: a conflicting layout compiled"; exit 1; \
 	else grep -q "layout conflicts on the butterfly reads" build/rejected.log && \
 	  echo "layout: a conflicting layout is a compile error"; fi
+
+# Mixed radix plans, the streaming Hadamard transform in radix 4 and 8, and the
+# two settings that must not compile: an unsupported modulus and an unsupported radix.
+plans: | build
+	@$(CXX) $(CXXFLAGS) test_plans.cpp -o build/test_plans && build/test_plans
+	@if $(CXX) $(CXXFLAGS) -DEXPECT_REJECTED -fsyntax-only test_plans.cpp 2> build/rejected_q.log; then \
+	  echo "FAIL: an unsupported modulus compiled"; exit 1; \
+	else grep -q "the reduction needs a modulus" build/rejected_q.log && \
+	  echo "plans: an unsupported modulus is a compile error"; fi
+	@for k in fht_stream fht_iter ntt_banked ntt_stream; do \
+	  if $(CXX) $(CXXFLAGS) -DSWZ_RADIX=4 -fsyntax-only ../kernels/$$k.cpp 2> build/rejected_$$k.log; then \
+	    echo "FAIL: $$k accepted radix 4"; exit 1; \
+	  else grep -q "supports radix 2 only" build/rejected_$$k.log || exit 1; fi; done; \
+	  echo "plans: an unsupported radix is a compile error"
 
 clean:
 	rm -rf build

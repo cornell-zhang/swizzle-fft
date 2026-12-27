@@ -35,7 +35,7 @@ vitis_hls -f examples/stage_buffer/run_hls.tcl            # synthesis and cosimu
 
 ## A complete transform
 
-[`examples/fft1024`](../examples/fft1024/fft1024.cpp) builds a 1,024-point FFT from the pipeline and reorder templates. Start from it to use other element types, batch sizes, or radix plans.
+[`examples/fft1024`](../examples/fft1024/fft1024.cpp) builds a 1,024-point FFT from the pipeline and reorder templates. Start from it to use other element types or batch sizes. [`examples/radix`](../examples/radix/radix.cpp) does the same for a radix plan of your choice.
 
 ## Your own butterfly
 

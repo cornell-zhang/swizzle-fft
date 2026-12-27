@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Minimal stand-in for Vitis HLS's ap_int.h, for functional checks with a
 // plain C++ compiler. Values are kept in 64 bits and wrapped to the declared

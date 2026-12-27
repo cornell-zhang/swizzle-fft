@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Testbench of the HP-FFT baseline: TB_TRANSFORMS random transforms, back to
 // back, through FFT_TOP. The outputs are checked against a double-precision DFT

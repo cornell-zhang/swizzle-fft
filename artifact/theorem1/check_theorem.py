@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 """Exhaustive small-size checks of Theorem 1 and its instances in Section 3.
 
 Bank bits are bit masks over the index bits. A pattern is the set of index bits

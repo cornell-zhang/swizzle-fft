@@ -25,9 +25,9 @@ The transforms are not normalized, except the FHT with `NORMALIZE=1`, which scal
 | `KERNEL` | | one of the kernels above |
 | `LOG2N`, `LOG2W` | `SWZ_LOG2N`, `SWZ_LOG2W` | transform size and lanes, 1 <= log2 *W* < log2 *N*, *W* <= 256 |
 | `BATCH` | `SWZ_BATCH` | transforms per call |
-| `RADIX` | `SWZ_RADIX` | 2 (default), 4, or 8 for `fft_banked`, `fft_stream`, `fht_banked` |
+| `RADIX` | `SWZ_RADIX` | 2 (default), 4, or 8 for `fft_banked`, `fft_stream`, and `fht_banked`. The other kernels are radix 2 only |
 | `NATURAL=1` | `SWZ_NATURAL_ORDER` | natural-order output of `fft_stream` (required for radix 4 and 8) |
-| `Q` | `SWZ_Q` | NTT modulus *Q* = *k* 2<sup>*m*</sup> + 1 < 2<sup>32</sup>, 2*N* must divide *Q* - 1 |
+| `Q` | `SWZ_Q` | NTT modulus, a prime *Q* = *k* 2<sup>*m*</sup> + 1 < 2<sup>32</sup> with *k* < 2<sup>*m*</sup>. 2*N* must divide *Q* - 1 |
 | `NORMALIZE=1` | `SWZ_FHT_NORMALIZE` | scale the FHT by 1/sqrt(*N*) |
 | `ADDSUB=dsp` | `SWIZZLE_DSP_ADDSUB` | floating-point additions in DSPs instead of LUTs |
 | `FMUL=fulldsp` | `SWIZZLE_FMUL_IMPL` | floating-point multipliers with 2 DSPs instead of 3 |
@@ -40,11 +40,4 @@ Keep the default pipeline style unless timing requires another one. With stalled
 
 ## Higher radix
 
-With `RADIX=4` or `8`, each stage computes two or three radix-2 stages in one step and needs fewer general multipliers. When the radix does not divide *N* evenly, the last stage takes the remaining factor: radix 8 at *N* = 1,024 uses the stages (8, 8, 8, 2). A radix-2<sup>K</sup> stage needs *W* >= 2<sup>K</sup>. The banked pipelines also need *N* >= 2<sup>K</sup>*W*.
-
-In C++, the plan is the last template argument of the pipelines:
-
-```cpp
-swizzle::banked_pipeline<swizzle::Fft, 10, 4, 32, swizzle::Radix<4> >(in, out);
-swizzle::banked_pipeline<swizzle::Fft, 10, 4, 32, swizzle::Stages<8, 8, 4, 4> >(in, out);
-```
+`RADIX=4` and `RADIX=8` select a higher radix. See [Radix](radix.md) for the constraints, mixed radices, and measured costs.

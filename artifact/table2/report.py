@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 """Table 2: NTT performance and resources per core."""
 import os
 import sys

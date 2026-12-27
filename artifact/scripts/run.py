@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 """Runs the design points of an experiment.
 
 usage: run.py [-j JOBS] [--steps rtl,pnr] [--work DIR] [--list] <target>...

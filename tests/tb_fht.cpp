@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Testbench for the Hadamard kernels: compares every output with a
 // double-precision transform in natural order. Define SWZ_STREAM to test

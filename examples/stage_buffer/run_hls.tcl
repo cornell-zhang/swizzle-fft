@@ -1,5 +1,5 @@
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 #
 # vitis_hls -f run_hls.tcl: C simulation, synthesis, and cosimulation of both strides.
 set here [file dirname [file normalize [info script]]]

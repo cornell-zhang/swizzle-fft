@@ -1,5 +1,7 @@
 # Library
 
+This page explains how the library works. The [API reference](api.md) lists all parameters and constraints.
+
 | Header | Provides |
 | --- | --- |
 | [`layout.h`](../include/swizzle/layout.h) | bank maps, access patterns, and the compile-time conflict test |

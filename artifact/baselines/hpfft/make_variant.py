@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 """Writes the FFT.cpp and FFT.h of one HP-FFT design point of the paper.
 
 usage: make_variant.py <N> <UF> <out dir>

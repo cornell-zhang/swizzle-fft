@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Stand-in for FlexLLM's Modules/config.h, so that Modules/FHT.h builds as a
 // standalone Vitis HLS kernel without TAPA or the rest of the FlexLLM library.

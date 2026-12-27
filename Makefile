@@ -1,5 +1,5 @@
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 #
 #   make -j8 test       functional checks of the library, kernels, and examples
 #   make -j8 artifact   checks of the paper artifact that need no Vitis

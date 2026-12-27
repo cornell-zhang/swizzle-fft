@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Normalization of the Hadamard kernels: with SWZ_FHT_NORMALIZE every output is
 // divided by sqrt(N), which makes the transform orthonormal. This is the form

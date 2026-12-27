@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Figure 1: bank assignments of a 16-point, stride-4 stage with W = 4 banks,
 // computed from the library's layout functions (include/swizzle/layout.h), and

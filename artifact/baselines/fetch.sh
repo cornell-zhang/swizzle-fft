@@ -1,6 +1,6 @@
 #!/bin/sh
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 #
 # Fetches the sources of all baselines at the versions of the paper.
 cd "$(dirname "$0")" || exit 1

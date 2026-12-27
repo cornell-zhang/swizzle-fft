@@ -1,12 +1,12 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Butterfly policy for a negacyclic number-theoretic transform.
 //
 // Ntt<Q, PSI> computes X[i] = sum_j a[j] * psi^((2i+1)*j) mod Q for a prime
-// Q = k*2^m + 1 below 2^32, with Cooley-Tukey butterflies and the twiddle
-// table psi^bitrev(.) (the forward transform of Longa and Naehrig). The
-// results are in bit-reversed order with respect to the element index that the
+// Q = k*2^m + 1 below 2^32 with k < 2^m. It uses Cooley-Tukey butterflies and
+// the twiddle table psi^bitrev(.) (the forward transform of Longa and Naehrig).
+// The results are in bit-reversed order with respect to the element index that the
 // pipeline assigns, as for the Fft policy. PSI is a primitive 2N-th root of
 // unity. With PSI = 0 it is derived from the smallest quadratic non-residue.
 //
@@ -114,6 +114,8 @@ struct Ntt {
     M = ntt_detail::trailing_zeros(Q - 1)     // Q = KC * 2^M + 1
   };
   static_assert(Q < (1ULL << 32) && Q > 2, "the modulus must be a prime below 2^32");
+  static_assert(((Q - 1) >> M) < (1ULL << M),
+                "the reduction needs a modulus Q = k*2^m + 1 with k < 2^m");
   typedef ap_uint<K> value_type;
 
   static constexpr u64 kc() { return (Q - 1) >> M; }

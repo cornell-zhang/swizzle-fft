@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // A complete 1,024-point complex FP32 FFT on 16 samples per cycle, in natural
 // order at both ends, built from the pipeline and reorder templates.

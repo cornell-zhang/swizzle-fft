@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Testbench for the extracted FlexLLM FHT kernels: compares every output with
 // a double-precision Walsh-Hadamard transform in natural (Sylvester) order.

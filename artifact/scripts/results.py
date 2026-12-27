@@ -1,5 +1,5 @@
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 """Loads measurements and writes the tables, comparisons, and claims of a report.
 
 Every report takes the same argument, --data, with the source of its numbers:

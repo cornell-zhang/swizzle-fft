@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Checks the NTT kernels against the definition
 //   X[i] = sum_j a[j] * psi^((2i+1)*j) mod Q,

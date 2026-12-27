@@ -1,5 +1,5 @@
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 #
 #   make -j4 quick    every check that needs no Vitis (about a minute):
 #                     Fig. 1, Fig. 2, Listing 1, Theorem 1, the ablation

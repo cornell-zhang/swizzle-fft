@@ -1,5 +1,5 @@
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 #
 # Vitis HLS flow for the kernels in kernels/: C simulation, synthesis, and
 # optional RTL cosimulation. All settings are environment variables:

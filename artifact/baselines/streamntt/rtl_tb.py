@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 """RTL-level testbench generator and checker for one StreamNTT ntt_core (TAPA RTL).
 
 Not part of StreamNTT. Reads the generated ntt.h only for the constants

@@ -1,5 +1,5 @@
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 """Every design point of the paper, and the points behind each table and figure.
 
 A point has a name (also its directory under work/), a flow, the transform size

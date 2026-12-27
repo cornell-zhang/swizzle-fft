@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 """Testbench and stimulus for a Spiral DFT core (module dft_top).
 
 usage: make_tb.py <N> <W> <transforms> <out dir>

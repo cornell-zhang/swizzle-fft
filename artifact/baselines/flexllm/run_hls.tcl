@@ -1,5 +1,5 @@
-# Copyright SwizzleFFT authors. All Rights Reserved.
-# SPDX-License-Identifier: Apache-2.0
+# Copyright SwizzleFFT authors.
+# SPDX-License-Identifier: MIT
 #
 # Vitis HLS flow for the extracted FlexLLM FHT kernels.
 #   KERNEL=dec|pref LOG2N=13 PAR=16 CLOCK=3.333 COSIM=0|1 vitis_hls -f run_hls.tcl

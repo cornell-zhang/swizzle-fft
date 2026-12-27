@@ -1,5 +1,5 @@
-// Copyright SwizzleFFT authors. All Rights Reserved.
-// SPDX-License-Identifier: Apache-2.0
+// Copyright SwizzleFFT authors.
+// SPDX-License-Identifier: MIT
 
 // Checks of the layout algebra (include/swizzle/layout.h). The rank test
 // serves() is compared with a direct count of the banks that every cycle of a
