@@ -1,0 +1,13 @@
+# build outputs
+build/
+prj_*/
+*.log
+*.jou
+__pycache__/
+*.pyc
+.DS_Store
+# artifact evaluation
+artifact/work/
+artifact/*/out/
+# baseline sources are fetched, never committed (see artifact/baselines/README.md)
+artifact/baselines/*/upstream/

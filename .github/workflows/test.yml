@@ -1,0 +1,21 @@
+# Copyright SwizzleFFT authors. All Rights Reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  functional:
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Library, kernels, and examples
+        run: make -j4 test CXX=${{ matrix.cxx }}
+      - name: Artifact checks without Vitis
+        run: make -j4 artifact CXX=${{ matrix.cxx }}

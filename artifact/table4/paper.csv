@@ -1,0 +1,6 @@
+point,latency,interval,interval_min,interval_max,max_ii,fmax_mhz,wns_ns,lut,ff,dsp,bram18,route_errors,validation
+fft-banked-n1024-w64,295,16,16,16,1,224.2,-1.128,854734,916320,3072,0,0,pass
+fft-stream-n1024-w64,227,16,16,16,1,210.5,-1.419,781427,879417,2610,0,0,pass
+fft-banked-n1024-w64-nooverlap,365,16,16,16,1,215.5,-1.307,855141,916841,3072,0,0,pass
+fft-banked-n1024-w64-runtimewrite,418,31.333,16,32,2,191.7,-1.885,869237,881601,3072,0,0,pass
+fft-banked-n1024-w64-cyclic,385,16,16,16,1,182.3,-2.152,975253,1368230,3072,0,0,pass
