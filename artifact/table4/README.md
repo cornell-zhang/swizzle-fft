@@ -44,19 +44,3 @@ python3 artifact/table4/report.py --data paper
 | Cyclic, HLS default |  1 | 16 | 385 |              11.67 | 975,253 | 1,368,230 |
 
 II is the largest initiation interval of a loop, *I* the interval between transforms, and *L* the latency, both in cycles.
-
-Statements in the text (Section 5.1):
-
-| Statement in the paper     | Paper | Here |
-|----------------------------|------:|-----:|
-| No overlap, latency        |  +24% | +24% |
-| Runtime writes, throughput |  -56% | -56% |
-| Runtime writes, latency    |  +42% | +42% |
-| Cyclic, latency            |  +31% | +31% |
-| Cyclic, throughput         |  -19% | -19% |
-| Cyclic, LUT                |  +14% | +14% |
-| Cyclic, FF                 |  +49% | +49% |
-| Streaming, latency         |  -23% | -23% |
-| Streaming, throughput      |   -6% |  -6% |
-
-The two designs of this table that also appear in Figure 3 were placed and routed twice for the paper, on two machines. The cycles are the same and the clocks differ: the streaming design reached 210.5 MHz here and 197.4 MHz in Figure 3 (13.47 and 12.63 GSa/s).

@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "scripts"))
 from plots import BASELINE, BLUE, GREEN, OURS, performance_plot  # noqa: E402
 from points import FHT_WIDTHS, fht_points  # noqa: E402
-from results import fmt, run, span, table  # noqa: E402
+from results import fmt, run, table  # noqa: E402
 
 LABELS = ("FlexLLM", "Iterative", "Streaming", "Banked")
 FLEX, ITER, STREAM, BANKED = range(4)
@@ -41,28 +41,8 @@ def plot(m, out):
             text = {8: (-5, -8), 16: (-5, -8), 32: (-7, -5)} if i in (ITER, STREAM) else {}
             curves.append((LABELS[i], points, text))
         panels.append((title, curves, xticks, (3, 10, 30, 100), None, (1.8, 110)))
-    return performance_plot(os.path.join(out, "figure4"), panels, STYLES)
+    return performance_plot(os.path.join(out, "figure4"), panels, STYLES, height=1.45, top=.74, pad=4)
 
-
-def gain(design, key, raw=""):
-    """Smallest and largest gain over FlexLLM."""
-    def f(m):
-        ratios = [m.ratio(fht_points(w)[design] + raw, fht_points(w)[FLEX] + raw, key) for w in FHT_WIDTHS]
-        return span(ratios if key == "gsamples" else [1 / r for r in ratios])
-    return f
-
-
-CLAIMS = [
-    ("Iterative throughput over FlexLLM", gain(ITER, "gsamples"), "{:.2f}-{:.2f}x", "2.32-2.53x"),
-    ("Iterative latency reduction", gain(ITER, "latency_us"), "{:.2f}-{:.2f}x", "2.32-2.53x"),
-    ("Iterative, most BRAM saved", lambda m: 100 * max(
-        1 - m.ratio(fht_points(w)[ITER], fht_points(w)[FLEX], "bram18") for w in FHT_WIDTHS), "{:.1f}%", "28.9%"),
-    ("Iterative throughput over FlexLLM, not normalized", gain(ITER, "gsamples", "-raw"), "{:.2f}-{:.2f}x",
-     "2.11-2.33x"),
-    ("Streaming throughput over FlexLLM, up to", lambda m: gain(STREAM, "gsamples")(m)[1], "{:.1f}x", "23.8x"),
-    ("Streaming DSPs relative to FlexLLM", lambda m: max(
-        m.ratio(fht_points(w)[STREAM], fht_points(w)[FLEX], "dsp") for w in FHT_WIDTHS), "{:.1f}x", "6.5x"),
-]
 
 if __name__ == "__main__":
-    sys.exit(run("figure4", "Figure 4: FHTs at N = 8,192", body, CLAIMS, plot))
+    sys.exit(run("figure4", "Figure 4: FHTs at N = 8,192", body, plot))

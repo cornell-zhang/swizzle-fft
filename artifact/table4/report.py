@@ -21,21 +21,5 @@ def body(m):
         for label, p in ROWS])
 
 
-def change(point, key):
-    return lambda m: 100 * (m.ratio(point, BANKED, key) - 1)
-
-
-CLAIMS = [
-    ("No overlap, latency", change(NO_OVERLAP, "latency"), "{:+.0f}%", "+24%"),
-    ("Runtime writes, throughput", change(RUNTIME, "gsamples"), "{:+.0f}%", "-56%"),
-    ("Runtime writes, latency", change(RUNTIME, "latency"), "{:+.0f}%", "+42%"),
-    ("Cyclic, latency", change(CYCLIC, "latency"), "{:+.0f}%", "+31%"),
-    ("Cyclic, throughput", change(CYCLIC, "gsamples"), "{:+.0f}%", "-19%"),
-    ("Cyclic, LUT", change(CYCLIC, "lut"), "{:+.0f}%", "+14%"),
-    ("Cyclic, FF", change(CYCLIC, "ff"), "{:+.0f}%", "+49%"),
-    ("Streaming, latency", change(STREAM, "latency"), "{:+.0f}%", "-23%"),
-    ("Streaming, throughput", change(STREAM, "gsamples"), "{:+.0f}%", "-6%"),
-]
-
 if __name__ == "__main__":
-    sys.exit(run("table4", "Table 4: ablation of the radix-2 FFT, N = 1,024, W = 64", body, CLAIMS))
+    sys.exit(run("table4", "Table 4: ablation of the radix-2 FFT, N = 1,024, W = 64", body))

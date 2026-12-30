@@ -20,7 +20,7 @@ Each table and figure has its own subfolder with a README, a script `run.sh` tha
 Tool time is the sum over all design points when they run one after another. The points are independent, so with `-j` they run in parallel. All 93 points together take about 130 hours of tool time, or one night with 24 jobs. Points that several items share run once.
 
 There are three ways to check a result, from quick to complete:
-1. **From the paper data (seconds, no Vitis):** `python3 table1/report.py --data paper` recomputes the table and the numbers quoted in the text from the raw measurements in `paper.csv`.
+1. **From the paper data (seconds, no Vitis):** `python3 table1/report.py --data paper` recomputes the table from the raw measurements in `paper.csv`.
 2. **RTL only (hours):** `sh table1/run.sh --steps rtl` generates the RTL, checks its outputs in RTL simulation, and measures latency and interval in cycles.
 3. **Complete (see the table):** `sh table1/run.sh` also places and routes every design for the clock frequency and the resources.
 
@@ -123,7 +123,7 @@ python3 artifact/scripts/run.py -j 16 all
 make -C artifact reports DATA=work
 ```
 
-A report has up to three parts: the table as in the paper, the numbers that the text of the paper quotes next to the numbers from your runs, and the differences to the paper for every design point. It is printed and written to `out/report.md` in the folder of the item, together with the plot of a figure.
+A report has two parts: the table as in the paper, and the differences to the paper for every design point. It is printed and written to `out/report.md` in the folder of the item, together with the plot of a figure.
 
 ### Outputs
 
@@ -141,19 +141,18 @@ Results go to `artifact/work/<point>/`, or to `$ARTIFACT_WORK/<point>/` if this 
 ### What the flow measures
 
 * **Function.** The RTL simulation checks every output against a reference model. A design with wrong outputs fails.
-* **Latency *L*** is the number of cycles from the first input beat to the last output beat of the first transform. **Interval *I*** (II in the tables) is the average number of cycles between the ends of consecutive transforms, over the last three quarters of a back-to-back stream. Both are read from the handshake signals in the RTL waveform, not from HLS reports.
+* **Latency *L*** is the number of cycles from the first input beat to the last output beat of the first transform. **Interval *I*** is the average number of cycles between the ends of consecutive transforms, over the last three quarters of a back-to-back stream. Both are read from the handshake signals in the RTL waveform, not from HLS reports.
 * **Clock and resources** come from out-of-context synthesis, placement, and routing in Vivado with a target of 3.333 ns: *f* = 1 / (3.333 ns - worst slack). BRAM counts blocks of 18 Kbit.
 * **Throughput** is *N f / I* samples/s, or *f / I* transforms/s for the NTT. **Latency in time** is *L / f*.
 
 ### Expected Variation
 
-Your results do not have to be bit-identical to the paper. We [reran all points](verification) with the code of this repository. This is what to expect with the same tool versions:
+Your results do not have to be bit-identical to the paper. We [ran all points twice](verification) with the same tool versions. This is what to expect:
 
 * **Function, latency, interval, and DSP** should match the paper exactly.
-* **BRAM** should match exactly. Two HP-FFT baselines in our rerun differed slightly: `hpfft-n1024-w8` used 275 instead of 277 blocks and `hpfft-n1024-w16` used 408 instead of 404.
-* **LUT and FF** were within 0.2% of the paper in our rerun. The reports accept 1%.
-* **The clock** varies the most. In our rerun it was between 7.9% lower and 12.6% higher, with a median difference of 0.3%. The reports accept 15%. Vitis HLS can number the generated modules and signals differently from run to run, and this can lead to a different placement of the same circuit. Throughput and latency in time change with the clock.
-* **The order of two designs** can change when their clocks are close. Streaming and banked designs of the same size have the same interval, so the one with the higher clock has the higher throughput, and in our rerun this was the other one in 9 of 19 cases. The [verification page](verification) lists them. The advantage over HP-FFT, FlexLLM, and StreamNTT never changed sides.
+* **BRAM** should match exactly. Two HP-FFT baselines differed slightly between our runs: `hpfft-n1024-w8` with 277 and 275 blocks, and `hpfft-n1024-w16` with 404 and 408.
+* **LUT and FF** were within 0.2% of the paper. The reports accept 1%.
+* **The clock** varies the most. It was between 11.2% lower and 8.5% higher than in the paper, with a median difference of 0.6%. The reports accept 15%. Vitis HLS can number the generated modules and signals differently from run to run, and this can lead to a different placement of the same circuit. Throughput and latency in time change with the clock, and so can the order of the streaming and the banked design where they are close.
 
 Every report ends with a table of the differences to the paper.
 

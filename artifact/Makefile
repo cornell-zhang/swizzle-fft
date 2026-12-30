@@ -4,7 +4,7 @@
 #   make -j4 quick    every check that needs no Vitis (about a minute):
 #                     Fig. 1, Fig. 2, Listing 1, Theorem 1, the ablation
 #                     variants, and all tables and plots from the paper data
-#   make reports DATA=work|paper|rerun    all tables and plots from other data
+#   make reports DATA=work|paper|earlier   all tables and plots from other data
 PYTHON ?= python3
 DATA ?= paper
 RUN = figure1 figure2 listing1 theorem1

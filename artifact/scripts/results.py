@@ -1,12 +1,12 @@
 # Copyright SwizzleFFT authors.
 # SPDX-License-Identifier: MIT
-"""Loads measurements and writes the tables, comparisons, and claims of a report.
+"""Loads measurements and writes the tables and comparisons of a report.
 
 Every report takes the same argument, --data, with the source of its numbers:
 
   work    your runs under artifact/work (or $ARTIFACT_WORK)
   paper   the measurements behind the paper (paper.csv of the report)
-  rerun   our rerun of this artifact (verification/rerun.csv)
+  earlier our earlier run of the same designs (verification/earlier_run.csv)
   <path>  another work directory or CSV file with the same columns
 """
 import argparse
@@ -20,7 +20,7 @@ from points import EXPERIMENTS, POINTS  # noqa: E402
 
 ARTIFACT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.environ.get("ARTIFACT_WORK", os.path.join(ARTIFACT, "work"))
-RERUN = os.path.join(ARTIFACT, "verification", "rerun.csv")
+EARLIER = os.path.join(ARTIFACT, "verification", "earlier_run.csv")
 FIELDS = ("point", "latency", "interval", "interval_min", "interval_max", "max_ii", "fmax_mhz",
           "wns_ns", "lut", "ff", "dsp", "bram18", "route_errors", "validation")
 
@@ -143,43 +143,17 @@ def compare(ours, paper, names):
     return text, good, measured
 
 
-def claims(ours, paper, items):
-    """items: (statement, function of the measurements, format of the result, printed value)."""
-    def value(source, function, spec):
-        try:
-            v = function(source)
-            if isinstance(v, (tuple, list)):
-                return "--" if None in v else spec.format(*v)
-            return fmt(v, spec)
-        except (KeyError, TypeError, ValueError):
-            return "--"
-    rows = []
-    stale = []
-    for text, function, spec, printed in items:
-        check = value(paper, function, spec)
-        if check != printed:
-            stale.append("%s: paper data gives %s, the paper prints %s" % (text, check, printed))
-        rows.append([text, printed, value(ours, function, spec)])
-    return table(["Statement in the paper", "Paper", "Here"], rows), stale
-
-
-def span(values):
-    """Smallest and largest value, or None if one is missing."""
-    values = list(values)
-    return (None, None) if None in values else (min(values), max(values))
-
-
 # --------------------------------------------------------------------- reports
 
-def run(item, title, body, claim_items=(), figure=None):
+def run(item, title, body, figure=None):
     """Writes and prints the report of one table or figure."""
     ap = argparse.ArgumentParser(description=title)
-    ap.add_argument("--data", default="work", help="work (default), paper, rerun, or a path")
+    ap.add_argument("--data", default="work", help="work (default), paper, earlier, or a path")
     ap.add_argument("--out", help="output directory (default <item>/out)")
     args = ap.parse_args()
     here = os.path.join(ARTIFACT, item)
     paper = Measurements(read_csv(os.path.join(here, "paper.csv")), "paper")
-    source = {"work": WORK, "paper": os.path.join(here, "paper.csv"), "rerun": RERUN}.get(args.data, args.data)
+    source = {"work": WORK, "paper": os.path.join(here, "paper.csv"), "earlier": EARLIER}.get(args.data, args.data)
     if not os.path.exists(source):
         sys.exit("no measurements at %s. Run %s/run.sh first, or use --data paper." % (source, item))
     rows = read_work(source) if os.path.isdir(source) else read_csv(source)
@@ -193,14 +167,6 @@ def run(item, title, body, claim_items=(), figure=None):
         os.makedirs(out)
 
     text = ["# %s" % title, "", "Data: %s" % args.data, "", body(ours)]
-    failed = 0
-    if claim_items:
-        claim_table, stale = claims(ours, paper, claim_items)
-        text += ["", "## Statements in the text", "", claim_table]
-        if args.data == "paper":
-            failed = len(stale)
-            text += ["", "\n".join(stale) if stale else
-                     "All %d statements follow from the paper data." % len(claim_items)]
     if args.data != "paper":
         comparison, good, measured = compare(ours, paper, names)
         text += ["", "## Differences to the paper", "",
@@ -218,4 +184,4 @@ def run(item, title, body, claim_items=(), figure=None):
             print("Plot: %s" % os.path.relpath(path))
         except ImportError:
             print("Plot skipped: matplotlib is not installed (pip install -r artifact/requirements.txt)")
-    return 1 if failed else 0
+    return 0

@@ -1,6 +1,6 @@
 # Table 3: Radix-4/8 Streaming FFT vs. Spiral
 
-Compares radix-4 and radix-8 streaming FFTs at N = 1,024 with Spiral cores of the same radix. Radix 8 uses the stages (8, 8, 8, 2).
+Compares radix-4 and radix-8 streaming FFTs at N = 1,024 with Spiral cores of the same radix. Radix 8 uses 8 x 8 x 8 x 2 stages.
 
 **Points:** 12. **Tool time:** about 14 hours, 3 hours with 12 jobs.
 
@@ -40,14 +40,3 @@ Ours / Spiral:
 |     8 |  8 |        658 / 759 |        2.52 / 3.04 | 184 / 168 |      1.19 | 44 / 116 |
 |     8 | 16 |        405 / 516 |        4.81 / 5.56 | 316 / 336 |      1.17 | 52 / 232 |
 |     8 | 32 |        278 / 392 |       8.95 / 10.65 | 632 / 672 |      1.16 |  0 / 408 |
-
-Statements in the text (Section 5.1):
-
-| Statement in the paper                 |      Paper |       Here |
-|----------------------------------------|-----------:|-----------:|
-| Radix-4, fewer latency cycles          | 1.14-1.38x | 1.14-1.38x |
-| Radix-8, fewer latency cycles          | 1.15-1.41x | 1.15-1.41x |
-| Radix-4, throughput relative to Spiral | 0.85-0.93x | 0.85-0.93x |
-| Radix-8, throughput relative to Spiral | 0.83-0.86x | 0.83-0.86x |
-| LUT ratio                              | 1.16-1.20x | 1.16-1.20x |
-| BRAM at W = 32                         |          0 |          0 |

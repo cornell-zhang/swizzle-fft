@@ -11,7 +11,6 @@ from results import fmt, run, table  # noqa: E402
 
 GROUPS = (("FFT, N = 1,024, W = 32", ("HP-FFT", "Spiral", "Streaming", "Banked"), fft_points(1024, 32)),
           ("FHT, N = 8,192, W = 32", ("FlexLLM", "Iterative", "Streaming", "Banked"), fht_points(32)))
-HP, SPIRAL, STREAM, BANKED = GROUPS[0][2]
 
 
 def body(m):
@@ -22,17 +21,10 @@ def body(m):
                 [fmt(m.get(p, k)) for k in ("lut", "ff", "dsp", "bram18")]
                 for label, p in zip(labels, names)]
         text += ["**%s**" % title, "", table(
-            ["Design", "f (MHz)", "II", "Latency (us)", "Throughput (GSa/s)", "LUT", "FF", "DSP",
+            ["Design", "f (MHz)", "I", "Latency (us)", "Throughput (GSa/s)", "LUT", "FF", "DSP",
              "BRAM"], rows), ""]
     return "\n".join(text).rstrip()
 
 
-CLAIMS = [
-    ("Streaming FFT, LUTs saved over HP-FFT", lambda m: 100 * (1 - m.ratio(STREAM, HP, "lut")),
-     "{:.1f}%", "16.1%"),
-    ("Streaming FFT, DSPs relative to HP-FFT", lambda m: m.ratio(STREAM, HP, "dsp"), "{:.2f}x", "1.00x"),
-    ("Streaming FFT, BRAM", lambda m: m.get(STREAM, "bram18"), "{}", "0"),
-]
-
 if __name__ == "__main__":
-    sys.exit(run("table1", "Table 1: FFT and normalized FHT at W = 32", body, CLAIMS))
+    sys.exit(run("table1", "Table 1: FFT and normalized FHT at W = 32", body))

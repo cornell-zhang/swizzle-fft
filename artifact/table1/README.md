@@ -36,28 +36,20 @@ python3 artifact/table1/report.py --data paper
 
 **FFT, N = 1,024, W = 32**
 
-| Design    | f (MHz) | II | Latency (us) | Throughput (GSa/s) |     LUT |      FF |   DSP | BRAM |
+| Design    | f (MHz) |  I | Latency (us) | Throughput (GSa/s) |     LUT |      FF |   DSP | BRAM |
 |-----------|--------:|---:|-------------:|-------------------:|--------:|--------:|------:|-----:|
-| HP-FFT    |   195.3 | 42 |         2.63 |               4.76 | 474,705 | 415,162 | 1,314 |  672 |
+| HP-FFT    |   201.4 | 42 |         2.55 |               4.91 | 475,350 | 415,020 | 1,314 |  672 |
 | Spiral    |   321.5 | 32 |         1.35 |              10.29 | 341,190 | 506,821 |   856 |  576 |
-| Streaming |   265.0 | 32 |         1.09 |               8.48 | 398,110 | 453,621 | 1,314 |    0 |
-| Banked    |   284.5 | 32 |         1.43 |               9.10 | 444,763 | 461,311 | 1,536 |    0 |
+| Streaming |   289.0 | 32 |         1.00 |               9.25 | 398,428 | 453,688 | 1,314 |    0 |
+| Banked    |   279.3 | 32 |         1.46 |               8.94 | 444,868 | 461,564 | 1,536 |    0 |
 
 **FHT, N = 8,192, W = 32**
 
-| Design    | f (MHz) |   II | Latency (us) | Throughput (GSa/s) |     LUT |      FF | DSP | BRAM |
+| Design    | f (MHz) |    I | Latency (us) | Throughput (GSa/s) |     LUT |      FF | DSP | BRAM |
 |-----------|--------:|-----:|-------------:|-------------------:|--------:|--------:|----:|-----:|
 | FlexLLM   |   309.4 | 5706 |        18.43 |               0.44 |  37,611 |  33,908 | 128 |  171 |
-| Iterative |   311.2 | 2340 |         7.51 |               1.09 |  40,674 |  37,171 | 128 |  128 |
+| Iterative |   314.6 | 2340 |         7.43 |               1.10 |  40,680 |  37,174 | 128 |  128 |
 | Streaming |   305.9 |  256 |         3.52 |               9.79 | 130,070 | 208,346 | 832 |   32 |
-| Banked    |   301.9 |  256 |         6.96 |               9.66 | 124,232 | 187,760 | 832 |  416 |
-
-Statements in the text (Section 5.1):
-
-| Statement in the paper                 | Paper |  Here |
-|----------------------------------------|------:|------:|
-| Streaming FFT, LUTs saved over HP-FFT  | 16.1% | 16.1% |
-| Streaming FFT, DSPs relative to HP-FFT | 1.00x | 1.00x |
-| Streaming FFT, BRAM                    |     0 |     0 |
+| Banked    |   309.2 |  256 |         6.79 |               9.89 | 124,079 | 187,806 | 832 |  416 |
 
 FlexLLM and the iterative kernel start a transform only after the last output of the previous one, so their interval is slightly longer than their latency.

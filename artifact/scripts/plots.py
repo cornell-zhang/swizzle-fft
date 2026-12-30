@@ -21,17 +21,18 @@ def pyplot():
     return plt
 
 
-def performance_plot(path, panels, styles):
+def performance_plot(path, panels, styles, height=1.56, top=.79, pad=6):
     """Two log-log panels. A panel is (title, curves, xticks, yticks, xlim, ylim). A curve is
-    (label, points, labels), with points (W, GSa/s, us) and labels {W: offset of its text}."""
+    (label, points, labels), with points (W, GSa/s, us) and labels {W: offset of its text}.
+    A label far from its point gets a leader line."""
     plt = pyplot()
     from matplotlib.lines import Line2D
     from matplotlib.ticker import FuncFormatter, NullFormatter
-    fig, axes = plt.subplots(1, 2, figsize=(3.36, 1.56))
+    fig, axes = plt.subplots(1, 2, figsize=(3.36, height))
     for i, (ax, (title, curves, xticks, yticks, xlim, ylim)) in enumerate(zip(axes, panels)):
         ax.set_xscale("log")
         ax.set_yscale("log")
-        ax.set_title(title)
+        ax.set_title(title, pad=pad)
         ax.set_xlabel("Throughput (Gsamples/s)")
         if i == 0:
             ax.set_ylabel(r"Latency ($\mu$s)")
@@ -48,8 +49,11 @@ def performance_plot(path, panels, styles):
                     zorder=3)
             for w, x, y in points:
                 if w in widths:
+                    leader = dict(arrowstyle="-", color=color, lw=.6, shrinkA=1, shrinkB=2)
+                    far = max(map(abs, widths[w])) >= 12
                     ax.annotate(str(w), (x, y), xytext=widths[w], textcoords="offset points", ha="center",
-                                va="center", color=color, fontsize=6, zorder=4)
+                                va="center", color=color, fontsize=6, zorder=4,
+                                arrowprops=leader if far else None)
         ax.set_xticks(xticks)
         ax.set_yticks(yticks)
         if xlim:
@@ -59,7 +63,7 @@ def performance_plot(path, panels, styles):
                         for label, (c, k, l) in styles.items()],
                loc="upper center", ncol=4, frameon=False, bbox_to_anchor=(.52, 1.015), handlelength=1.4,
                columnspacing=.9, handletextpad=.35)
-    fig.subplots_adjust(left=.14, right=.99, bottom=.23, top=.79, wspace=.46)
+    fig.subplots_adjust(left=.14, right=.99, bottom=.23, top=top, wspace=.46)
     for extension in ("pdf", "png"):
         fig.savefig("%s.%s" % (path, extension), dpi=220, bbox_inches="tight", pad_inches=.035)
     plt.close(fig)
